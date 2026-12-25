@@ -4,7 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/publish-site.yml'
-      - 'README.md'
+      - '.github/scripts/publish-site.cjs'
 permissions:
   contents: write
 jobs:
@@ -12,31 +12,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download and verify site bundle
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rebuild text-asset site from mirror
         env:
-          ZIP_SHA: 927e9e4afe69351cef3993954bd71d8850e88faaae7484b288614fad4a03b53ea
-        run: |
-          set -euo pipefail
-          get() { curl -fsSL --retry 4 --retry-all-errors --retry-delay 3 --max-time 300 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" "$@"; }
-          rm -f /tmp/site.zip /tmp/fbjar
-          ok=0
-          if get -c /tmp/fbjar -o /dev/null "https://filebin.net/wlgh7x2k9q4m/gh-site.zip" || true; [ -s /tmp/fbjar ]; then
-            if get -b /tmp/fbjar -o /tmp/site.zip "https://filebin.net/wlgh7x2k9q4m/gh-site.zip" && echo "$ZIP_SHA  /tmp/site.zip" | sha256sum -c -; then ok=1; fi
-          fi
-          if [ "$ok" != "1" ]; then
-            for u in "https://tmpfiles.org/dl/1798192847.e008965f55063915/wGAiPImFPZgA/gh-site.zip"; do
-              if get -o /tmp/site.zip "$u" && echo "$ZIP_SHA  /tmp/site.zip" | sha256sum -c -; then ok=1; break; fi
-            done
-          fi
-          if [ "$ok" != "1" ]; then echo "download failed"; ls -l /tmp/site.zip || true; head -c 300 /tmp/site.zip || true; exit 1; fi
-          rm -rf /tmp/site && mkdir -p /tmp/site
-          unzip -q /tmp/site.zip -d /tmp/site
-          cp -a /tmp/site/. .
-          ls -la
+          SITE_INDEX_URL: https://ccn62nfvmye3.doubao.link/app/app_17mp8zbm4ry/assets/site-index.txt
+          MIRROR_BASE: https://ccn62nfvmye3.doubao.link/app/app_17mp4f5aebq
+          OUT_DIR: .
+        run: node .github/scripts/publish-site.cjs
       - name: Commit and push
         run: |
           set -euo pipefail
           git config user.name "NexusGate9527"
           git config user.email "NexusGate9527@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Publish 冬日来信 site"; git push; fi
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Publish site"; git push; fi
