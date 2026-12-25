@@ -1,0 +1,50 @@
+Dear You · 冬日来信 — Component licenses
+
+This is a mixed-license repository. No single permissive license is granted
+over the complete application, bundled artwork, or all incorporated code.
+
+Third-party components retain their original copyrights and terms. See
+THIRD_PARTY_NOTICES.txt and the license files under third_party/.
+
+In particular, the Christmas Cards code and artwork are covered by the
+PolyForm Noncommercial License 1.0.0, including the required notice:
+  christmas-cards © 2026 dongliang
+
+The preserved Pink-Gold-Christmas-Tree snapshot and the supplied reference
+tree file did not include an independent license for the complete work.
+Their existing notices are retained; this repository does not grant any
+additional rights to those upstream portions.
+
+Dear You Noncommercial License — original contributions only
+
+Copyright (c) 2026 SteinaGate
+
+For copies distributed under this license, SteinaGate grants permission to
+use, copy, modify, publicly deploy, and redistribute the original
+contributions to Dear You solely for noncommercial purposes, subject to
+the following conditions.
+
+1. Commercial use requires prior written permission from SteinaGate.
+   Commercial use includes selling the code or deployment bundle,
+   charging for access, or using the project to deliver paid custom work
+   or an advertising-supported experience.
+
+2. Copies and substantial portions, including modified versions, must
+   retain this copyright notice, this license, and applicable third-party
+   license and attribution notices.
+
+3. Public deployments and redistributions (including forks and download
+   pages) must visibly credit "Dear You · 冬日来信 — SteinaGate" and provide
+   the original repository URL:
+   https://github.com/SteinaGate/dear-you
+   For deployments, a visible and accessible About or Credits link on
+   the site may be used. Mark modified versions as modified.
+
+This grant covers only the contributions owned by SteinaGate. Third-party
+works remain subject to their own terms. Commercial permission from
+SteinaGate does not grant permission for third-party components.
+
+Earlier copies obtained under MIT retain the rights granted by that license
+for the portions it covered, subject to its terms.
+
+THE COVERED MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
