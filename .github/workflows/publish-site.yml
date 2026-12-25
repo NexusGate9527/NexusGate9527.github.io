@@ -1,0 +1,33 @@
+name: publish-site
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-site.yml'
+      - 'README.md'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify site bundle
+        env:
+          ZIP_URL: https://tmpfiles.org/dl/1798192847.e008965f55063915/wGAiPImFPZgA/gh-site.zip
+          ZIP_SHA: 927e9e4afe69351cef3993954bd71d8850e88faaae7484b288614fad4a03b53ea
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 --retry-all-errors --retry-delay 3 -A "Mozilla/5.0" -o /tmp/site.zip "$ZIP_URL"
+          echo "$ZIP_SHA  /tmp/site.zip" | sha256sum -c -
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          unzip -q /tmp/site.zip -d /tmp/site
+          cp -a /tmp/site/. .
+          ls -la
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "NexusGate9527"
+          git config user.email "NexusGate9527@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Publish 冬日来信 site"; git push; fi
