@@ -1,6 +1,7 @@
 // Rebuild the GitHub Pages text-asset site from the online mirror.
 //   SITE_INDEX_URL  plain-text copy of site-gh/index.html (platform leaves non-HTML assets untouched)
 //   MIRROR_BASE     base URL of the dist site, serving webp card assets and woff2 fonts
+//   LETTER_FONT_URL optional override URL for the LetterHand woff2 font
 //   OUT_DIR         output directory
 const fs = require('node:fs');
 const path = require('node:path');
@@ -59,7 +60,8 @@ const splitEntries = (entries, limit) => { const chunks = []; let cur = [], size
     plan.themes[id] = {main: chunks.length};
   }
   for (const [fileName, family] of [['LongCang-common-l1.woff2', 'LetterHand'], ['PinyonScript-Regular.woff2', 'ChristmasScript']]) {
-    const b64 = (await fetchBuffer(MIRROR_BASE + '/assets/fonts/' + fileName)).toString('base64');
+    const fontUrl = family === 'LetterHand' && process.env.LETTER_FONT_URL ? process.env.LETTER_FONT_URL : MIRROR_BASE + '/assets/fonts/' + fileName;
+    const b64 = (await fetchBuffer(fontUrl)).toString('base64');
     const wanted = (seed.assetPlan.fonts && seed.assetPlan.fonts[family]) || 1;
     let parts = [];
     for (let i = 0; i < b64.length; i += CHUNK) parts.push(b64.slice(i, i + CHUNK));
