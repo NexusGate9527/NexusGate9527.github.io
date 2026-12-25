@@ -17,9 +17,9 @@ jobs:
           node-version: 22
       - name: Rebuild text-asset site from mirror
         env:
-          SITE_INDEX_URL: https://ccn62nfvmye3.doubao.link/app/app_17mpa50mdk2/assets/site-index.txt
+          SITE_INDEX_URL: https://ccn62nfvmye3.doubao.link/app/app_17mpbrc5x9t/assets/site-index.txt
           MIRROR_BASE: https://ccn62nfvmye3.doubao.link/app/app_17mp4f5aebq
-          LETTER_FONT_URL: https://ccn62nfvmye3.doubao.link/app/app_17mpa50mdk2/assets/LongCang-common-l1.woff2
+          LETTER_FONT_URL: https://ccn62nfvmye3.doubao.link/app/app_17mpbrc5x9t/assets/LongCang-common-l1.woff2
           OUT_DIR: .
         run: node .github/scripts/publish-site.cjs
       - name: Commit and push
