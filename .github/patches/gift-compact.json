@@ -1,1 +1,1 @@
-{"blocks":[{"old":"da.gd/shorten?url='+encodeURIComponent(url),url=>'https://","new":""}]}
+{"blocks":[{"old":"base=location.origin+location.pathname+'#gift='","new":"base='https://ccn62nfvmye3.doubao.link/app/app_17mp4f5aebq/#gift='"},{"old":"let short=null;if(location.protocol==='https:')short=await shortenURL(url);","new":"let short=null;"}]}
