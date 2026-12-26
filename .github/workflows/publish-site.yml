@@ -1,3 +1,4 @@
+# Rebuilds the text-asset site from mirror; compact gift-link encoding
 name: publish-site
 on:
   workflow_dispatch:
